@@ -341,7 +341,7 @@ final class WordRecognitionViewModel {
 
     private func loadWords() async {
         do {
-            let allWords = try await lessonRepository.fetchWords()
+            let allWords = try await lessonRepository.fetchWords(ageGroup: AppConstants.AgeGroup.early)
             // Filter by difficulty/category as needed; for now show all
             self.words = Array(allWords.shuffled().prefix(5))
             generateOptions()
@@ -423,12 +423,12 @@ final class WordRecognitionViewModel {
         do {
             try await progressUseCase.execute(
                 profileID: profileID,
-                moduleType: "read",
-                lessonIdentifier: "word_recognition",
+                module: "read",
+                lessonID: "word_recognition",
                 accuracyScore: Double(starsEarned) / Double(max(1, words.count)) * 100,
                 starsEarned: starsEarned
             )
-            try await rewardsUseCase.execute(profileID: profileID, stars: starsEarned)
+            try await rewardsUseCase.execute(stars: starsEarned, to: profileID)
         } catch {
             ANVILogger.persistence.error("Failed to save word recognition progress: \(error)")
         }

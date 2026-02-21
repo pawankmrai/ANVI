@@ -218,7 +218,7 @@ final class GuidedDrawingViewModel {
 
     private func loadTask() async {
         do {
-            let tasks = try await lessonRepository.fetchDrawingTasks()
+            let tasks = try await lessonRepository.fetchDrawingTasks(ageGroup: AppConstants.AgeGroup.early)
             task = tasks.first(where: { $0.id == taskID }) ?? tasks.first
         } catch {
             ANVILogger.persistence.error("Failed to load drawing task: \(error)")
@@ -245,12 +245,12 @@ final class GuidedDrawingViewModel {
         do {
             try await progressUseCase.execute(
                 profileID: profileID,
-                moduleType: "draw",
-                lessonIdentifier: "guided_\(task.id)",
+                module: "draw",
+                lessonID: "guided_\(task.id)",
                 accuracyScore: result.confidence * 100,
                 starsEarned: starsEarned
             )
-            try await rewardsUseCase.execute(profileID: profileID, stars: starsEarned)
+            try await rewardsUseCase.execute(stars: starsEarned, to: profileID)
         } catch {
             ANVILogger.persistence.error("Failed to save guided drawing progress: \(error)")
         }

@@ -2,11 +2,11 @@ import SwiftUI
 import SwiftData
 
 /// Centralized dependency injection container.
-/// Owns all service and repository instances; passed into views via environment or init injection.
+/// Owns all service and repository instances; factory methods create ViewModels on demand.
 @MainActor
 final class ServiceContainer {
 
-    // MARK: - Shared / Singleton
+    // MARK: - Shared singleton
     static let shared = ServiceContainer()
 
     // MARK: - SwiftData
@@ -29,12 +29,14 @@ final class ServiceContainer {
     let consentRepository: any ConsentRepositoryProtocol
     let parentSettingsRepository: any ParentSettingsRepositoryProtocol
 
+    // MARK: - Shared coordinator (used by DeleteChildDataUseCase)
+    let coordinator: NavigationCoordinator = NavigationCoordinator()
+
     // MARK: - Use Cases
     let createChildProfileUseCase: CreateChildProfileUseCase
     let recordParentalConsentUseCase: RecordParentalConsentUseCase
     let recordLessonProgressUseCase: RecordLessonProgressUseCase
     let awardStarsUseCase: AwardStarsUseCase
-    let unlockBadgeUseCase: UnlockBadgeUseCase
     let validateParentPINUseCase: ValidateParentPINUseCase
     let deleteChildDataUseCase: DeleteChildDataUseCase
     let fetchWeeklyProgressUseCase: FetchWeeklyProgressUseCase
@@ -46,61 +48,54 @@ final class ServiceContainer {
 
         // Services
         let enc = EncryptionService()
-        self.encryptionService = enc
-        self.biometricService = BiometricService()
-        self.speechService = SpeechService()
-        self.speechRecognitionService = SpeechRecognitionService()
-        self.avatarService = AvatarService()
-        self.mlService = MLService()
-        self.screenTimeService = ScreenTimeService()
+        let bio = BiometricService()
+        encryptionService        = enc
+        biometricService         = bio
+        speechService            = SpeechService()
+        speechRecognitionService = SpeechRecognitionService()
+        avatarService            = AvatarService()
+        mlService                = MLService()
+        screenTimeService        = ScreenTimeService()
 
-        // Repositories
-        let childRepo = ChildProfileRepository(context: context, encryptionService: enc)
-        let lessonRepo = LessonRepository()
-        let progressRepo = ProgressRepository(context: context)
-        let rewardsRepo = RewardsRepository(context: context)
-        let consentRepo = ConsentRepository(context: context, encryptionService: enc)
-        let settingsRepo = ParentSettingsRepository(context: context)
+        // Repositories — exact parameter labels from each concrete type
+        let childRepo    = ChildProfileRepository(modelContext: context, encryptionService: enc)
+        let lessonRepo   = LessonRepository()
+        let progressRepo = ProgressRepository(modelContext: context)
+        let rewardsRepo  = RewardsRepository(modelContext: context)
+        let consentRepo  = ConsentRepository(modelContext: context, encryptionService: enc)
+        let settingsRepo = ParentSettingsRepository(modelContext: context)
 
-        self.childProfileRepository = childRepo
-        self.lessonRepository = lessonRepo
-        self.progressRepository = progressRepo
-        self.rewardsRepository = rewardsRepo
-        self.consentRepository = consentRepo
-        self.parentSettingsRepository = settingsRepo
+        childProfileRepository   = childRepo
+        lessonRepository         = lessonRepo
+        progressRepository       = progressRepo
+        rewardsRepository        = rewardsRepo
+        consentRepository        = consentRepo
+        parentSettingsRepository = settingsRepo
 
-        // Use Cases
-        self.createChildProfileUseCase = CreateChildProfileUseCase(repository: childRepo)
-        self.recordParentalConsentUseCase = RecordParentalConsentUseCase(
-            repository: consentRepo,
-            biometricService: BiometricService()
+        // Navigation coordinator shared with delete use case
+        let nav = NavigationCoordinator()
+
+        // Use Cases — exact parameter labels from each concrete type
+        createChildProfileUseCase   = CreateChildProfileUseCase(repository: childRepo)
+        recordParentalConsentUseCase = RecordParentalConsentUseCase(
+            consentRepository: consentRepo,
+            biometricService: bio
         )
-        self.recordLessonProgressUseCase = RecordLessonProgressUseCase(
+        recordLessonProgressUseCase = RecordLessonProgressUseCase(
             progressRepository: progressRepo,
-            childRepository: childRepo
+            profileRepository: childRepo
         )
-        let awardUC = AwardStarsUseCase(
-            childRepository: childRepo,
+        awardStarsUseCase = AwardStarsUseCase(
+            profileRepository: childRepo,
             rewardsRepository: rewardsRepo
         )
-        self.awardStarsUseCase = awardUC
-        self.unlockBadgeUseCase = UnlockBadgeUseCase(rewardsRepository: rewardsRepo)
-        self.validateParentPINUseCase = ValidateParentPINUseCase(
+        validateParentPINUseCase = ValidateParentPINUseCase(
             consentRepository: consentRepo,
-            biometricService: BiometricService()
+            biometricService: bio
         )
-        self.deleteChildDataUseCase = DeleteChildDataUseCase(
-            childRepository: childRepo,
-            progressRepository: progressRepo,
-            rewardsRepository: rewardsRepo,
-            consentRepository: consentRepo
-        )
-        self.fetchWeeklyProgressUseCase = FetchWeeklyProgressUseCase(
-            progressRepository: progressRepo
-        )
-        self.updateScreenTimeLimitUseCase = UpdateScreenTimeLimitUseCase(
-            settingsRepository: settingsRepo
-        )
+        deleteChildDataUseCase       = DeleteChildDataUseCase(profileRepository: childRepo, coordinator: nav)
+        fetchWeeklyProgressUseCase   = FetchWeeklyProgressUseCase(progressRepository: progressRepo)
+        updateScreenTimeLimitUseCase = UpdateScreenTimeLimitUseCase(settingsRepository: settingsRepo)
     }
 
     // MARK: - ViewModel Factories
@@ -108,72 +103,67 @@ final class ServiceContainer {
     func makeOnboardingViewModel() -> OnboardingViewModel {
         OnboardingViewModel(
             createProfileUseCase: createChildProfileUseCase,
-            recordConsentUseCase: recordParentalConsentUseCase
+            recordConsentUseCase: recordParentalConsentUseCase,
+            coordinator: coordinator
         )
     }
 
+    /// HomeViewModel does not take profileID in its init — it loads the profile itself.
     func makeHomeViewModel(profileID: UUID) -> HomeViewModel {
         HomeViewModel(
-            profileID: profileID,
-            childRepository: childProfileRepository,
+            profileRepository: childProfileRepository,
             screenTimeService: screenTimeService,
-            avatarService: avatarService
+            avatarViewModel: makeAvatarViewModel()
         )
     }
 
     func makeAvatarViewModel() -> AvatarViewModel {
-        AvatarViewModel(
-            avatarService: avatarService,
-            speechService: speechService
-        )
+        AvatarViewModel(avatarService: avatarService, speechService: speechService)
     }
 
-    func makeParentGateViewModel() -> ParentGateViewModel {
-        ParentGateViewModel(validatePINUseCase: validateParentPINUseCase)
+    /// ParentGateViewModel requires the real profileID.
+    func makeParentGateViewModel(profileID: UUID) -> ParentGateViewModel {
+        ParentGateViewModel(validatePINUseCase: validateParentPINUseCase, profileID: profileID)
     }
 
     func makeDashboardViewModel(profileID: UUID) -> DashboardViewModel {
         DashboardViewModel(
-            profileID: profileID,
-            fetchWeeklyProgressUseCase: fetchWeeklyProgressUseCase,
-            updateScreenTimeLimitUseCase: updateScreenTimeLimitUseCase,
-            deleteChildDataUseCase: deleteChildDataUseCase,
-            childRepository: childProfileRepository,
-            settingsRepository: parentSettingsRepository
+            fetchProgressUseCase: fetchWeeklyProgressUseCase,
+            profileRepository: childProfileRepository,
+            settingsRepository: parentSettingsRepository,
+            consentRepository: consentRepository,
+            deleteUseCase: deleteChildDataUseCase,
+            updateScreenTimeUseCase: updateScreenTimeLimitUseCase
         )
     }
 
+    /// PhonicsLessonViewModel takes a pre-loaded [PhonicsLesson] list.
+    /// Pass empty array; it will appear as "lesson not found" until ReadModuleViewModel feeds it.
     func makePhonicsLessonViewModel(lessonID: String, profileID: UUID) -> PhonicsLessonViewModel {
         PhonicsLessonViewModel(
-            lessonID: lessonID,
-            lessonRepository: lessonRepository,
-            progressUseCase: recordLessonProgressUseCase,
-            rewardsUseCase: awardStarsUseCase,
+            lessons: [],
             speechService: speechService,
-            avatarService: avatarService,
+            avatarViewModel: makeAvatarViewModel(),
+            recordProgressUseCase: recordLessonProgressUseCase,
             profileID: profileID
         )
     }
 
-    func makeStoryReaderViewModel(storyID: String, profileID: UUID) -> StoryReaderViewModel {
+    /// StoryReaderViewModel takes a pre-loaded StoryContent struct.
+    func makeStoryReaderViewModel(story: StoryContent, profileID: UUID) -> StoryReaderViewModel {
         StoryReaderViewModel(
-            storyID: storyID,
-            lessonRepository: lessonRepository,
-            progressUseCase: recordLessonProgressUseCase,
-            rewardsUseCase: awardStarsUseCase,
+            story: story,
             speechService: speechService,
+            recordProgressUseCase: recordLessonProgressUseCase,
             profileID: profileID
         )
     }
 
+    /// PronunciationFeedbackViewModel only needs expectedWord + recognition service.
     func makePronunciationFeedbackViewModel(expectedText: String, profileID: UUID) -> PronunciationFeedbackViewModel {
         PronunciationFeedbackViewModel(
-            expectedText: expectedText,
-            speechRecognitionService: speechRecognitionService,
-            progressUseCase: recordLessonProgressUseCase,
-            rewardsUseCase: awardStarsUseCase,
-            avatarService: avatarService,
-            profileID: profileID
+            expectedWord: expectedText,
+            recognitionService: speechRecognitionService
         )
     }
 
@@ -181,12 +171,10 @@ final class ServiceContainer {
         LetterTracingViewModel(
             letter: letter,
             lessonRepository: lessonRepository,
-            mlService: mlService,
-            progressUseCase: recordLessonProgressUseCase,
-            rewardsUseCase: awardStarsUseCase,
-            speechService: speechService,
-            avatarService: avatarService,
-            profileID: profileID
+            strokeValidator: StrokeValidator(mlService: mlService),
+            recordProgressUseCase: recordLessonProgressUseCase,
+            profileID: profileID,
+            avatarViewModel: makeAvatarViewModel()
         )
     }
 
@@ -213,9 +201,15 @@ final class ServiceContainer {
     func makeFreeDrawingViewModel(profileID: UUID) -> FreeDrawingViewModel {
         FreeDrawingViewModel(
             mlService: mlService,
-            progressUseCase: recordLessonProgressUseCase,
-            rewardsUseCase: awardStarsUseCase,
+            recordProgressUseCase: recordLessonProgressUseCase,
             profileID: profileID
+        )
+    }
+
+    func makeDrawModuleViewModel(profileID: UUID) -> DrawModuleViewModel {
+        DrawModuleViewModel(
+            fetchTasksUseCase: FetchDrawingTasksUseCase(repository: lessonRepository),
+            ageGroup: AppConstants.AgeGroup.early
         )
     }
 
@@ -232,16 +226,9 @@ final class ServiceContainer {
 
     func makeRewardsViewModel(profileID: UUID) -> RewardsViewModel {
         RewardsViewModel(
-            profileID: profileID,
             rewardsRepository: rewardsRepository,
-            childRepository: childProfileRepository
-        )
-    }
-
-    func makeDrawModuleViewModel(profileID: UUID) -> DrawModuleViewModel {
-        DrawModuleViewModel(
-            profileID: profileID,
-            lessonRepository: lessonRepository
+            profileRepository: childProfileRepository,
+            profileID: profileID
         )
     }
 
@@ -253,6 +240,15 @@ final class ServiceContainer {
             rewardsUseCase: awardStarsUseCase,
             avatarService: avatarService,
             profileID: profileID
+        )
+    }
+
+    func makeReadModuleViewModel(ageGroup: String = AppConstants.AgeGroup.early) -> ReadModuleViewModel {
+        ReadModuleViewModel(
+            fetchPhonicsUseCase: FetchPhonicsLessonsUseCase(repository: lessonRepository),
+            fetchWordsUseCase: FetchWordsUseCase(repository: lessonRepository),
+            fetchStoriesUseCase: FetchStoriesUseCase(repository: lessonRepository),
+            ageGroup: ageGroup
         )
     }
 }

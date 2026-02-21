@@ -227,7 +227,7 @@ final class WordWritingViewModel {
 
     private func loadWords() async {
         do {
-            let all = try await lessonRepository.fetchWords()
+            let all = try await lessonRepository.fetchWords(ageGroup: AppConstants.AgeGroup.early)
             // Select easy words for writing practice
             words = Array(all.filter { $0.syllables.count <= 2 }.shuffled().prefix(5))
         } catch {
@@ -236,7 +236,7 @@ final class WordWritingViewModel {
     }
 
     func speakCurrentWord() async {
-        await speechService.speak(currentWord, rate: 0.4, language: "en-US")
+        await speechService.speak(currentWord, languageCode: "en-US", rate: 0.4)
     }
 
     func submitWord(onComplete: () -> Void) async {
@@ -257,12 +257,12 @@ final class WordWritingViewModel {
             do {
                 try await progressUseCase.execute(
                     profileID: profileID,
-                    moduleType: "write",
-                    lessonIdentifier: "word_writing",
+                    module: "write",
+                    lessonID: "word_writing",
                     accuracyScore: Double(starsEarned) / Double(max(1, words.count)) * 100,
                     starsEarned: starsEarned
                 )
-                try await rewardsUseCase.execute(profileID: profileID, stars: starsEarned)
+                try await rewardsUseCase.execute(stars: starsEarned, to: profileID)
             } catch {
                 ANVILogger.persistence.error("Failed to save word writing progress: \(error)")
             }

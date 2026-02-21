@@ -255,7 +255,7 @@ final class SentenceWritingViewModel {
 
     private func loadSentences() async {
         do {
-            let words = try await lessonRepository.fetchWords()
+            let words = try await lessonRepository.fetchWords(ageGroup: AppConstants.AgeGroup.early)
             sentences = Array(words.compactMap { $0.sentence }.filter { !$0.isEmpty }.shuffled().prefix(5))
         } catch {
             sentences = [
@@ -269,7 +269,7 @@ final class SentenceWritingViewModel {
     }
 
     func speakSentence() async {
-        await speechService.speak(currentSentence, rate: 0.45, language: "en-US")
+        await speechService.speak(currentSentence, languageCode: "en-US", rate: 0.45)
     }
 
     func checkSentence() async {
@@ -306,12 +306,12 @@ final class SentenceWritingViewModel {
             do {
                 try await progressUseCase.execute(
                     profileID: profileID,
-                    moduleType: "write",
-                    lessonIdentifier: "sentence_writing",
+                    module: "write",
+                    lessonID: "sentence_writing",
                     accuracyScore: Double(starsEarned) / Double(max(1, sentences.count)) * 100,
                     starsEarned: starsEarned
                 )
-                try await rewardsUseCase.execute(profileID: profileID, stars: starsEarned)
+                try await rewardsUseCase.execute(stars: starsEarned, to: profileID)
             } catch {
                 ANVILogger.persistence.error("Failed to save sentence writing progress: \(error)")
             }

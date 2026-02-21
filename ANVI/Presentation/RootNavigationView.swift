@@ -31,7 +31,7 @@ struct RootNavigationView: View {
         }
         .sheet(isPresented: $router.isShowingParentGate) {
             NavigationStack {
-                ParentGateView(viewModel: container.makeParentGateViewModel())
+                ParentGateView(viewModel: container.makeParentGateViewModel(profileID: activeProfileID ?? UUID()))
             }
         }
         .fullScreenCover(isPresented: $router.isShowingRewardsCelebration) {
@@ -46,12 +46,17 @@ struct RootNavigationView: View {
     private func loadActiveProfile() {
         guard activeProfileID == nil else { return }
         Task {
-            if let profile = try? await container.childProfileRepository.fetchProfile() {
+            // Protocol uses fetch() not fetchProfile()
+            if let profile = try? await container.childProfileRepository.fetch() {
                 activeProfileID = profile.id
-                // Start screen time tracking
-                let settings = try? await container.parentSettingsRepository.fetchSettings()
-                let limit = settings?.screenTimeLimitMinutes ?? AppConstants.ScreenTime.defaultLimitMinutes
-                container.screenTimeService.startSession(limitMinutes: limit)
+                // Start screen time tracking — fetchSettings requires profileID
+                let limit: Int
+                if let settings = try? await container.parentSettingsRepository.fetchSettings(for: profile.id) {
+                    limit = settings.screenTimeLimitMinutes
+                } else {
+                    limit = AppConstants.ScreenTime.defaultLimitMinutes
+                }
+                container.screenTimeService.startSession(dailyLimitMinutes: limit)
             }
         }
     }
@@ -102,9 +107,9 @@ struct RootNavigationView: View {
             )
 
         case .storyReader(let storyID):
-            StoryReaderView(
-                viewModel: container.makeStoryReaderViewModel(storyID: storyID, profileID: profileID)
-            )
+            // StoryReaderViewModel requires a loaded StoryContent struct.
+            // Use an async-loading wrapper so the route can stay ID-based.
+            StoryLoaderView(storyID: storyID, profileID: profileID)
 
         case .pronunciationFeedback(let expected):
             PronunciationFeedbackView(
@@ -123,10 +128,10 @@ struct RootNavigationView: View {
                 viewModel: container.makeLetterTracingViewModel(letter: letter, profileID: profileID)
             )
 
-        case .wordWriting:
+        case .wordWriting(_):
             WordWritingView(viewModel: container.makeWordWritingViewModel(profileID: profileID))
 
-        case .sentenceWriting:
+        case .sentenceWriting(_):
             SentenceWritingView(viewModel: container.makeSentenceWritingViewModel(profileID: profileID))
 
         case .writeLessonCompletion(let stars, let module):
@@ -144,6 +149,9 @@ struct RootNavigationView: View {
                 viewModel: container.makeGuidedDrawingViewModel(taskID: taskID, profileID: profileID)
             )
 
+        case .shapeRecognitionResult(let label, let confidence):
+            ObjectRecognitionResultView(label: label, confidence: confidence)
+
         case .objectRecognitionResult(let label, let confidence):
             ObjectRecognitionResultView(label: label, confidence: confidence)
 
@@ -154,12 +162,17 @@ struct RootNavigationView: View {
         case .badgeGallery:
             BadgeGalleryView(viewModel: container.makeRewardsViewModel(profileID: profileID))
 
-        case .badgeDetail(let badge):
-            BadgeDetailView(badge: badge)
+        case .badgeDetail(let badgeID):
+            // Look up badge from catalog by ID
+            if let badge = RewardBadge.catalog.first(where: { $0.id == badgeID }) {
+                BadgeDetailView(badge: badge)
+            } else {
+                BadgeDetailView(badge: RewardBadge.catalog[0])
+            }
 
         // MARK: Parent Dashboard
         case .parentGate:
-            ParentGateView(viewModel: container.makeParentGateViewModel())
+            ParentGateView(viewModel: container.makeParentGateViewModel(profileID: profileID))
 
         case .parentDashboard:
             DashboardContainerView(viewModel: container.makeDashboardViewModel(profileID: profileID))
@@ -174,6 +187,9 @@ struct RootNavigationView: View {
             ScreenTimeLimitsView(viewModel: container.makeDashboardViewModel(profileID: profileID))
 
         case .languageSelection:
+            LanguageSelectionView(viewModel: container.makeDashboardViewModel(profileID: profileID))
+
+        case .difficultyControl:
             LanguageSelectionView(viewModel: container.makeDashboardViewModel(profileID: profileID))
 
         case .privacySettings:
@@ -194,5 +210,59 @@ struct RootNavigationView: View {
             fetchStoriesUseCase: FetchStoriesUseCase(repository: container.lessonRepository),
             ageGroup: AppConstants.AgeGroup.early
         )
+    }
+}
+
+// MARK: - Story Loader View
+/// Async-loads a StoryContent by ID before presenting StoryReaderView.
+/// This bridges the gap between the ID-based AppRoute and the StoryReaderViewModel
+/// which requires a pre-loaded StoryContent struct.
+struct StoryLoaderView: View {
+    let storyID: String
+    let profileID: UUID
+
+    @State private var story: StoryContent?
+    @State private var isLoading = true
+
+    private let container = ServiceContainer.shared
+
+    var body: some View {
+        Group {
+            if let story {
+                StoryReaderView(
+                    viewModel: container.makeStoryReaderViewModel(story: story, profileID: profileID)
+                )
+            } else if isLoading {
+                ProgressView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(GradientBackground())
+            } else {
+                // Fallback: story not found
+                VStack(spacing: 16) {
+                    Image(systemName: "book.closed")
+                        .font(.system(size: 48))
+                        .foregroundColor(.secondary)
+                    Text("Story not found")
+                        .font(.headline)
+                        .foregroundColor(.secondary)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(GradientBackground())
+            }
+        }
+        .task {
+            await loadStory()
+        }
+    }
+
+    private func loadStory() async {
+        isLoading = true
+        do {
+            let stories = try await container.lessonRepository.fetchStories(ageGroup: AppConstants.AgeGroup.early)
+            story = stories.first { $0.id == storyID }
+        } catch {
+            story = nil
+        }
+        isLoading = false
     }
 }

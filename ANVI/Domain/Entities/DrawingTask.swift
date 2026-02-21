@@ -3,12 +3,18 @@ import CoreGraphics
 
 struct DrawingTask: Identifiable, Codable {
     let id: String
-    let title: String           // "Draw a cat"
-    let prompt: String          // avatar's instruction
-    let targetObject: String    // "cat"
-    let guidanceSteps: [String] // step-by-step hints
-    let difficulty: String
+    let title: String               // "Draw a Circle"
+    let instruction: String         // avatar's instruction (JSON: "instruction")
+    let targetLabel: String         // "circle" (JSON: "targetLabel")
+    let targetImageName: String     // asset name (JSON: "targetImageName")
+    let hints: [String]             // step-by-step hints (JSON: "hints")
+    let difficulty: Int
     let ageGroup: String
+
+    // Convenience aliases matching internal usage
+    var prompt: String { instruction }
+    var targetObject: String { targetLabel }
+    var guidanceSteps: [String] { hints }
 }
 
 struct TracingPath: Codable {
