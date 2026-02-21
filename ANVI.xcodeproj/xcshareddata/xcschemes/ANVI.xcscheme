@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1540"
+   LastUpgradeVersion = "2630"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -15,7 +15,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4A3ED4AFA59FA2E2B780AF1D"
+               BlueprintIdentifier = "AA000006000000000000001F"
                BuildableName = "ANVI.app"
                BlueprintName = "ANVI"
                ReferencedContainer = "container:ANVI.xcodeproj">
@@ -46,7 +46,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4A3ED4AFA59FA2E2B780AF1D"
+            BlueprintIdentifier = "AA000006000000000000001F"
             BuildableName = "ANVI.app"
             BlueprintName = "ANVI"
             ReferencedContainer = "container:ANVI.xcodeproj">
@@ -63,7 +63,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4A3ED4AFA59FA2E2B780AF1D"
+            BlueprintIdentifier = "AA000006000000000000001F"
             BuildableName = "ANVI.app"
             BlueprintName = "ANVI"
             ReferencedContainer = "container:ANVI.xcodeproj">
