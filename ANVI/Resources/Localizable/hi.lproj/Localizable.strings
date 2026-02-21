@@ -1,0 +1,133 @@
+/* ANVI — Hindi Localizable Strings */
+
+// MARK: - App General
+"app.name" = "ANVI";
+"app.tagline" = "सीखो। खेलो। बढ़ो।";
+
+// MARK: - Onboarding
+"onboarding.welcome.title" = "ANVI में आपका स्वागत है";
+"onboarding.welcome.subtitle" = "आपके बच्चे का स्मार्ट सीखने का साथी";
+"onboarding.welcome.cta" = "शुरू करें";
+"onboarding.welcome.feature.read" = "पढ़ो और बोलो";
+"onboarding.welcome.feature.write" = "लिखो और ट्रेस करो";
+"onboarding.welcome.feature.draw" = "बनाओ और रचो";
+"onboarding.welcome.feature.safe" = "100% निजी और सुरक्षित";
+
+"onboarding.consent.title" = "माता-पिता की स्वीकृति";
+"onboarding.consent.subtitle" = "शुरू करने से पहले कृपया समीक्षा करें और अनुमोदित करें";
+"onboarding.consent.agree" = "मैं सहमत हूँ और अनुमोदित करता/करती हूँ";
+"onboarding.consent.continue" = "जारी रखें";
+"onboarding.consent.voice.label" = "आवाज़ अभ्यास की अनुमति दें";
+"onboarding.consent.voice.description" = "केवल डिवाइस पर प्रोसेस होता है";
+"onboarding.consent.ai.label" = "AI सहायता की अनुमति दें";
+"onboarding.consent.ai.description" = "कोई डेटा डिवाइस नहीं छोड़ता";
+
+"onboarding.profile.title" = "प्रोफ़ाइल सेट करें";
+"onboarding.profile.name.placeholder" = "बच्चे का नाम";
+"onboarding.profile.avatar" = "अवतार चुनें";
+"onboarding.profile.agegroup" = "आयु वर्ग";
+"onboarding.profile.language" = "भाषा";
+
+"onboarding.pin.title" = "पेरेंट PIN बनाएं";
+"onboarding.pin.subtitle" = "पेरेंट डैशबोर्ड को सुरक्षित करने के लिए 4 अंकों का PIN";
+"onboarding.pin.confirm" = "PIN की पुष्टि करें";
+"onboarding.pin.mismatch" = "PIN मेल नहीं खाते। फिर से प्रयास करें।";
+
+// MARK: - Home
+"home.greeting.morning" = "सुप्रभात";
+"home.greeting.afternoon" = "नमस्ते";
+"home.greeting.evening" = "शुभ संध्या";
+"home.modules.read" = "पढ़ो";
+"home.modules.write" = "लिखो";
+"home.modules.draw" = "बनाओ";
+"home.modules.badges" = "बैज";
+"home.parent.corner" = "पेरेंट कॉर्नर";
+"home.screentime.remaining" = "आज %d मिनट बचे";
+
+// MARK: - Read Module
+"read.module.title" = "पढ़ो";
+"read.phonics.title" = "फोनिक्स";
+"read.words.title" = "शब्द";
+"read.stories.title" = "कहानियाँ";
+"read.phonics.subtitle" = "अक्षर ध्वनि सीखें";
+"read.words.subtitle" = "शब्द पहचानें";
+"read.stories.subtitle" = "साथ में पढ़ें";
+"read.lesson.hear" = "सुनो";
+"read.lesson.try" = "कोशिश करो";
+"read.pronunciation.listen" = "बोलने के लिए टैप करें";
+"read.pronunciation.great" = "बहुत अच्छा उच्चारण!";
+"read.pronunciation.tryagain" = "फिर से कोशिश करो!";
+
+// MARK: - Write Module
+"write.module.title" = "लिखो";
+"write.tracing.trace" = "अक्षर ट्रेस करो";
+"write.tracing.guide" = "गाइड दिखाओ";
+"write.tracing.great" = "बढ़िया!";
+"write.tracing.tryagain" = "कोशिश जारी रखो!";
+"write.word.write" = "यह शब्द लिखो";
+"write.word.hearit" = "सुनो";
+"write.sentence.copy" = "यह वाक्य कॉपी करो";
+"write.lesson.complete" = "शाबाश!";
+
+// MARK: - Draw Module
+"draw.module.title" = "बनाओ";
+"draw.free.title" = "स्वतंत्र चित्रकारी";
+"draw.free.check" = "मैंने क्या बनाया?";
+"draw.guided.title" = "गाइडेड चित्रकारी";
+"draw.hints" = "संकेत";
+"draw.check" = "चित्र जाँचें";
+"draw.result.excellent" = "उत्कृष्ट!";
+"draw.result.great" = "बहुत बढ़िया!";
+"draw.result.keep_trying" = "अभ्यास जारी रखो!";
+
+// MARK: - Rewards
+"rewards.stars" = "तारे";
+"rewards.badges" = "मेरे बैज";
+"rewards.earned" = "अर्जित किया";
+"rewards.locked" = "बंद";
+"rewards.required.stars" = "अनलॉक के लिए %d तारे अर्जित करें";
+"rewards.celebration.title" = "शानदार!";
+"rewards.celebration.message" = "आपने %d तारे अर्जित किए!";
+
+// MARK: - Parent Dashboard
+"parent.dashboard.title" = "पेरेंट डैशबोर्ड";
+"parent.gate.pin" = "PIN दर्ज करें";
+"parent.gate.biometric.face" = "Face ID उपयोग करें";
+"parent.gate.biometric.touch" = "Touch ID उपयोग करें";
+"parent.progress.title" = "प्रगति";
+"parent.progress.weekly" = "इस सप्ताह";
+"parent.progress.stars" = "कुल तारे";
+"parent.progress.lessons" = "पाठ पूरे";
+"parent.screen_time.title" = "स्क्रीन समय";
+"parent.screen_time.limit" = "दैनिक सीमा";
+"parent.language.title" = "भाषा";
+"parent.privacy.title" = "गोपनीयता";
+"parent.privacy.voice" = "वॉइस डेटा";
+"parent.privacy.cloud" = "क्लाउड AI";
+"parent.delete.title" = "डेटा हटाएं";
+"parent.delete.confirm" = "सब कुछ हटाएं";
+"parent.delete.warning" = "यह पूर्ववत नहीं किया जा सकता";
+"parent.delete.checkbox" = "मैं समझता/समझती हूँ कि यह पूर्ववत नहीं किया जा सकता";
+
+// MARK: - Avatar dialog
+"avatar.greeting.1" = "नमस्ते! सीखने के लिए तैयार हो?";
+"avatar.greeting.2" = "हैलो! आज मिलकर मज़े से सीखते हैं!";
+"avatar.greeting.3" = "वापस आए! मैं आपका इंतज़ार कर रहा था!";
+"avatar.correct.1" = "शानदार! बिल्कुल सही!";
+"avatar.correct.2" = "वाह, तुम बहुत होशियार हो!";
+"avatar.correct.3" = "बेहतरीन! आगे बढ़ते रहो!";
+"avatar.tryagain.1" = "अच्छी कोशिश! फिर से करते हैं।";
+"avatar.tryagain.2" = "तुम बहुत करीब हो!";
+"avatar.tryagain.3" = "हार मत मानो! मुझे तुम पर भरोसा है!";
+"avatar.celebrate.1" = "तुमने कर दिखाया! मुझे तुम पर गर्व है!";
+"avatar.celebrate.2" = "अद्भुत! तुम एक सुपरस्टार हो!";
+
+// MARK: - Common
+"common.back" = "वापस";
+"common.cancel" = "रद्द करें";
+"common.done" = "हो गया";
+"common.next" = "अगला";
+"common.ok" = "ठीक है";
+"common.retry" = "फिर कोशिश करें";
+"common.loading" = "लोड हो रहा है...";
+"common.error.generic" = "कुछ गलत हो गया। कृपया फिर से कोशिश करें।";

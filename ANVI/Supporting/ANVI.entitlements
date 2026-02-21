@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- On-device speech recognition — required for SFSpeechRecognizer with requiresOnDeviceRecognition = true -->
+    <key>com.apple.developer.speechrecognition</key>
+    <true/>
+
+    <!-- Keychain access groups — for encrypted key storage -->
+    <key>keychain-access-groups</key>
+    <array>
+        <string>$(AppIdentifierPrefix)com.anvi.app</string>
+    </array>
+
+    <!-- App Groups — not used in MVP (no extensions) -->
+    <!-- <key>com.apple.security.application-groups</key> -->
+    <!-- <array><string>group.com.anvi.app</string></array> -->
+
+    <!-- Push Notifications — not used (privacy-first, no server) -->
+    <!-- HealthKit — not used -->
+    <!-- CloudKit — not used (data stays local) -->
+</dict>
+</plist>

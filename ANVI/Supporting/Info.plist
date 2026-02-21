@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- App identity -->
+    <key>CFBundleName</key>
+    <string>ANVI</string>
+    <key>CFBundleDisplayName</key>
+    <string>ANVI</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleVersion</key>
+    <string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(MARKETING_VERSION)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+
+    <!-- Supported platforms and orientations -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+
+    <!-- Minimum iOS version -->
+    <key>MinimumOSVersion</key>
+    <string>17.0</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+
+    <!-- Privacy usage descriptions (required for App Store) -->
+    <key>NSMicrophoneUsageDescription</key>
+    <string>ANVI uses your microphone to help practice pronunciation and reading aloud. Audio is processed on-device and is never sent to external servers.</string>
+
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>ANVI uses on-device speech recognition to evaluate your reading and pronunciation. No audio data leaves your device.</string>
+
+    <key>NSFaceIDUsageDescription</key>
+    <string>Use Face ID to quickly and securely access the Parent Dashboard without entering your PIN.</string>
+
+    <!-- Camera — not used in MVP, but listed for App Store review transparency -->
+    <!-- Omitted intentionally — no camera access needed -->
+
+    <!-- App Transport Security — strict; no network calls -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+    </dict>
+
+    <!-- Scene configuration (SwiftUI lifecycle) -->
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <true/>
+        <key>UISceneConfigurations</key>
+        <dict/>
+    </dict>
+
+    <!-- App icon -->
+    <key>CFBundleIcons</key>
+    <dict>
+        <key>CFBundlePrimaryIcon</key>
+        <dict>
+            <key>CFBundleIconFiles</key>
+            <array>
+                <string>AppIcon</string>
+            </array>
+            <key>CFBundleIconName</key>
+            <string>AppIcon</string>
+        </dict>
+    </dict>
+
+    <!-- Launch screen -->
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string>LaunchBackground</string>
+        <key>UIImageName</key>
+        <string>LaunchLogo</string>
+    </dict>
+
+    <!-- Localization -->
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string>
+        <string>hi</string>
+    </array>
+
+    <!-- Appearance -->
+    <key>UIUserInterfaceStyle</key>
+    <string>Light</string>
+
+    <!-- Status bar -->
+    <key>UIStatusBarStyle</key>
+    <string>UIStatusBarStyleDefault</string>
+    <key>UIViewControllerBasedStatusBarAppearance</key>
+    <true/>
+
+    <!-- Requires full screen on iPad (no split-screen multitasking for privacy) -->
+    <!-- Commented out — ANVI supports Split View on iPad for accessibility -->
+    <!-- <key>UIRequiresFullScreen</key> -->
+    <!-- <true/> -->
+
+    <!-- Background modes — not needed (all on-device, no background processing) -->
+
+    <!-- SwiftData / CoreData protection -->
+    <key>NSFileProtectionKey</key>
+    <string>NSFileProtectionCompleteUnlessOpen</string>
+</dict>
+</plist>

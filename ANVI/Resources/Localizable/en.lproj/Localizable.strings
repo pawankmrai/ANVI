@@ -1,0 +1,133 @@
+/* ANVI — English Localizable Strings */
+
+// MARK: - App General
+"app.name" = "ANVI";
+"app.tagline" = "Learn. Play. Grow.";
+
+// MARK: - Onboarding
+"onboarding.welcome.title" = "Welcome to ANVI";
+"onboarding.welcome.subtitle" = "Your child's smart learning companion";
+"onboarding.welcome.cta" = "Let's Get Started";
+"onboarding.welcome.feature.read" = "Read & Speak";
+"onboarding.welcome.feature.write" = "Write & Trace";
+"onboarding.welcome.feature.draw" = "Draw & Create";
+"onboarding.welcome.feature.safe" = "100% Private & Safe";
+
+"onboarding.consent.title" = "Parent Approval";
+"onboarding.consent.subtitle" = "Please review and approve before your child begins";
+"onboarding.consent.agree" = "I agree and approve";
+"onboarding.consent.continue" = "Continue";
+"onboarding.consent.voice.label" = "Allow voice practice";
+"onboarding.consent.voice.description" = "Processed on-device only";
+"onboarding.consent.ai.label" = "Allow AI assistance";
+"onboarding.consent.ai.description" = "No data leaves your device";
+
+"onboarding.profile.title" = "Set Up Profile";
+"onboarding.profile.name.placeholder" = "Child's name";
+"onboarding.profile.avatar" = "Choose avatar";
+"onboarding.profile.agegroup" = "Age group";
+"onboarding.profile.language" = "Language";
+
+"onboarding.pin.title" = "Create Parent PIN";
+"onboarding.pin.subtitle" = "4-digit PIN to protect the Parent Dashboard";
+"onboarding.pin.confirm" = "Confirm PIN";
+"onboarding.pin.mismatch" = "PINs don't match. Try again.";
+
+// MARK: - Home
+"home.greeting.morning" = "Good Morning";
+"home.greeting.afternoon" = "Good Afternoon";
+"home.greeting.evening" = "Good Evening";
+"home.modules.read" = "Read";
+"home.modules.write" = "Write";
+"home.modules.draw" = "Draw";
+"home.modules.badges" = "Badges";
+"home.parent.corner" = "Parent Corner";
+"home.screentime.remaining" = "%d min left today";
+
+// MARK: - Read Module
+"read.module.title" = "Read";
+"read.phonics.title" = "Phonics";
+"read.words.title" = "Words";
+"read.stories.title" = "Stories";
+"read.phonics.subtitle" = "Learn letter sounds";
+"read.words.subtitle" = "Recognize words";
+"read.stories.subtitle" = "Read along";
+"read.lesson.hear" = "Hear it";
+"read.lesson.try" = "Try it";
+"read.pronunciation.listen" = "Tap to speak";
+"read.pronunciation.great" = "Great pronunciation!";
+"read.pronunciation.tryagain" = "Try again!";
+
+// MARK: - Write Module
+"write.module.title" = "Write";
+"write.tracing.trace" = "Trace the letter";
+"write.tracing.guide" = "Show guide";
+"write.tracing.great" = "Great stroke!";
+"write.tracing.tryagain" = "Keep trying!";
+"write.word.write" = "Write this word";
+"write.word.hearit" = "Hear it";
+"write.sentence.copy" = "Copy this sentence";
+"write.lesson.complete" = "Well done!";
+
+// MARK: - Draw Module
+"draw.module.title" = "Draw";
+"draw.free.title" = "Free Drawing";
+"draw.free.check" = "What did I draw?";
+"draw.guided.title" = "Guided Drawing";
+"draw.hints" = "Hints";
+"draw.check" = "Check Drawing";
+"draw.result.excellent" = "Excellent!";
+"draw.result.great" = "Great job!";
+"draw.result.keep_trying" = "Keep practicing!";
+
+// MARK: - Rewards
+"rewards.stars" = "Stars";
+"rewards.badges" = "My Badges";
+"rewards.earned" = "Earned on";
+"rewards.locked" = "Locked";
+"rewards.required.stars" = "Earn %d stars to unlock";
+"rewards.celebration.title" = "Amazing!";
+"rewards.celebration.message" = "You earned %d stars!";
+
+// MARK: - Parent Dashboard
+"parent.dashboard.title" = "Parent Dashboard";
+"parent.gate.pin" = "Enter PIN";
+"parent.gate.biometric.face" = "Use Face ID";
+"parent.gate.biometric.touch" = "Use Touch ID";
+"parent.progress.title" = "Progress";
+"parent.progress.weekly" = "This Week";
+"parent.progress.stars" = "Total Stars";
+"parent.progress.lessons" = "Lessons Done";
+"parent.screen_time.title" = "Screen Time";
+"parent.screen_time.limit" = "Daily Limit";
+"parent.language.title" = "Language";
+"parent.privacy.title" = "Privacy";
+"parent.privacy.voice" = "Voice Data";
+"parent.privacy.cloud" = "Cloud AI";
+"parent.delete.title" = "Delete Data";
+"parent.delete.confirm" = "Delete Everything";
+"parent.delete.warning" = "This cannot be undone";
+"parent.delete.checkbox" = "I understand this cannot be undone";
+
+// MARK: - Avatar dialog
+"avatar.greeting.1" = "Hi there! Ready to learn?";
+"avatar.greeting.2" = "Hello! Let's have fun learning today!";
+"avatar.greeting.3" = "Welcome back! I missed you!";
+"avatar.correct.1" = "Amazing! That's right!";
+"avatar.correct.2" = "Wow, you're so smart!";
+"avatar.correct.3" = "Brilliant! Keep going!";
+"avatar.tryagain.1" = "Good try! Let's try again.";
+"avatar.tryagain.2" = "You're getting closer!";
+"avatar.tryagain.3" = "Don't give up! I believe in you!";
+"avatar.celebrate.1" = "You did it! I'm so proud!";
+"avatar.celebrate.2" = "Fantastic! You're a superstar!";
+
+// MARK: - Common
+"common.back" = "Back";
+"common.cancel" = "Cancel";
+"common.done" = "Done";
+"common.next" = "Next";
+"common.ok" = "OK";
+"common.retry" = "Try Again";
+"common.loading" = "Loading...";
+"common.error.generic" = "Something went wrong. Please try again.";
