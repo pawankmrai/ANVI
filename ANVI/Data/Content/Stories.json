@@ -1,0 +1,364 @@
+[
+  {
+    "id": "story_001",
+    "title": "The Little Sun",
+    "difficulty": 1,
+    "ageGroup": "early",
+    "estimatedMinutes": 2,
+    "coverImageName": "story_sun_cover",
+    "pages": [
+      {
+        "id": "story_001_p1",
+        "text": "Once upon a time, there was a little sun.",
+        "imageName": "story_sun_1",
+        "highlightWords": [
+          { "word": "Once", "startIndex": 0, "endIndex": 4 },
+          { "word": "upon", "startIndex": 5, "endIndex": 9 },
+          { "word": "time", "startIndex": 13, "endIndex": 17 },
+          { "word": "little", "startIndex": 31, "endIndex": 37 },
+          { "word": "sun", "startIndex": 38, "endIndex": 41 }
+        ]
+      },
+      {
+        "id": "story_001_p2",
+        "text": "The sun wanted to make everyone happy.",
+        "imageName": "story_sun_2",
+        "highlightWords": [
+          { "word": "sun", "startIndex": 4, "endIndex": 7 },
+          { "word": "wanted", "startIndex": 8, "endIndex": 14 },
+          { "word": "make", "startIndex": 18, "endIndex": 22 },
+          { "word": "everyone", "startIndex": 23, "endIndex": 31 },
+          { "word": "happy", "startIndex": 32, "endIndex": 37 }
+        ]
+      },
+      {
+        "id": "story_001_p3",
+        "text": "Every morning, the sun rose high in the sky.",
+        "imageName": "story_sun_3",
+        "highlightWords": [
+          { "word": "Every", "startIndex": 0, "endIndex": 5 },
+          { "word": "morning", "startIndex": 6, "endIndex": 13 },
+          { "word": "sun", "startIndex": 19, "endIndex": 22 },
+          { "word": "rose", "startIndex": 23, "endIndex": 27 },
+          { "word": "high", "startIndex": 28, "endIndex": 32 },
+          { "word": "sky", "startIndex": 40, "endIndex": 43 }
+        ]
+      },
+      {
+        "id": "story_001_p4",
+        "text": "The flowers opened and the birds began to sing.",
+        "imageName": "story_sun_4",
+        "highlightWords": [
+          { "word": "flowers", "startIndex": 4, "endIndex": 11 },
+          { "word": "opened", "startIndex": 12, "endIndex": 18 },
+          { "word": "birds", "startIndex": 27, "endIndex": 32 },
+          { "word": "began", "startIndex": 33, "endIndex": 38 },
+          { "word": "sing", "startIndex": 42, "endIndex": 46 }
+        ]
+      },
+      {
+        "id": "story_001_p5",
+        "text": "The little sun smiled. Everyone was happy!",
+        "imageName": "story_sun_5",
+        "highlightWords": [
+          { "word": "little", "startIndex": 4, "endIndex": 10 },
+          { "word": "sun", "startIndex": 11, "endIndex": 14 },
+          { "word": "smiled", "startIndex": 15, "endIndex": 21 },
+          { "word": "Everyone", "startIndex": 23, "endIndex": 31 },
+          { "word": "happy", "startIndex": 36, "endIndex": 41 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_002",
+    "title": "The Brave Little Frog",
+    "difficulty": 2,
+    "ageGroup": "early",
+    "estimatedMinutes": 3,
+    "coverImageName": "story_frog_cover",
+    "pages": [
+      {
+        "id": "story_002_p1",
+        "text": "There was a little frog who lived near a pond.",
+        "imageName": "story_frog_1",
+        "highlightWords": [
+          { "word": "little", "startIndex": 11, "endIndex": 17 },
+          { "word": "frog", "startIndex": 18, "endIndex": 22 },
+          { "word": "lived", "startIndex": 27, "endIndex": 32 },
+          { "word": "pond", "startIndex": 41, "endIndex": 45 }
+        ]
+      },
+      {
+        "id": "story_002_p2",
+        "text": "The frog was afraid of the deep water.",
+        "imageName": "story_frog_2",
+        "highlightWords": [
+          { "word": "frog", "startIndex": 4, "endIndex": 8 },
+          { "word": "afraid", "startIndex": 13, "endIndex": 19 },
+          { "word": "deep", "startIndex": 27, "endIndex": 31 },
+          { "word": "water", "startIndex": 32, "endIndex": 37 }
+        ]
+      },
+      {
+        "id": "story_002_p3",
+        "text": "One day, a baby duck fell into the pond.",
+        "imageName": "story_frog_3",
+        "highlightWords": [
+          { "word": "One", "startIndex": 0, "endIndex": 3 },
+          { "word": "baby", "startIndex": 9, "endIndex": 13 },
+          { "word": "duck", "startIndex": 14, "endIndex": 18 },
+          { "word": "fell", "startIndex": 19, "endIndex": 23 },
+          { "word": "pond", "startIndex": 36, "endIndex": 40 }
+        ]
+      },
+      {
+        "id": "story_002_p4",
+        "text": "The little frog took a deep breath and jumped in!",
+        "imageName": "story_frog_4",
+        "highlightWords": [
+          { "word": "little", "startIndex": 4, "endIndex": 10 },
+          { "word": "frog", "startIndex": 11, "endIndex": 15 },
+          { "word": "deep", "startIndex": 26, "endIndex": 30 },
+          { "word": "breath", "startIndex": 31, "endIndex": 37 },
+          { "word": "jumped", "startIndex": 42, "endIndex": 48 }
+        ]
+      },
+      {
+        "id": "story_002_p5",
+        "text": "The frog saved the duck. Everyone cheered!",
+        "imageName": "story_frog_5",
+        "highlightWords": [
+          { "word": "frog", "startIndex": 4, "endIndex": 8 },
+          { "word": "saved", "startIndex": 9, "endIndex": 14 },
+          { "word": "duck", "startIndex": 19, "endIndex": 23 },
+          { "word": "Everyone", "startIndex": 25, "endIndex": 33 },
+          { "word": "cheered", "startIndex": 34, "endIndex": 41 }
+        ]
+      },
+      {
+        "id": "story_002_p6",
+        "text": "The little frog was brave after all!",
+        "imageName": "story_frog_6",
+        "highlightWords": [
+          { "word": "little", "startIndex": 4, "endIndex": 10 },
+          { "word": "frog", "startIndex": 11, "endIndex": 15 },
+          { "word": "brave", "startIndex": 20, "endIndex": 25 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_003",
+    "title": "Mia and the Stars",
+    "difficulty": 2,
+    "ageGroup": "middle",
+    "estimatedMinutes": 4,
+    "coverImageName": "story_stars_cover",
+    "pages": [
+      {
+        "id": "story_003_p1",
+        "text": "Mia loved to look at the stars every night.",
+        "imageName": "story_stars_1",
+        "highlightWords": [
+          { "word": "Mia", "startIndex": 0, "endIndex": 3 },
+          { "word": "loved", "startIndex": 4, "endIndex": 9 },
+          { "word": "stars", "startIndex": 26, "endIndex": 31 },
+          { "word": "night", "startIndex": 38, "endIndex": 43 }
+        ]
+      },
+      {
+        "id": "story_003_p2",
+        "text": "She wondered how many stars were in the sky.",
+        "imageName": "story_stars_2",
+        "highlightWords": [
+          { "word": "wondered", "startIndex": 4, "endIndex": 12 },
+          { "word": "many", "startIndex": 17, "endIndex": 21 },
+          { "word": "stars", "startIndex": 22, "endIndex": 27 },
+          { "word": "sky", "startIndex": 40, "endIndex": 43 }
+        ]
+      },
+      {
+        "id": "story_003_p3",
+        "text": "Her dad said there are billions of stars in the universe.",
+        "imageName": "story_stars_3",
+        "highlightWords": [
+          { "word": "dad", "startIndex": 4, "endIndex": 7 },
+          { "word": "billions", "startIndex": 22, "endIndex": 30 },
+          { "word": "stars", "startIndex": 34, "endIndex": 39 },
+          { "word": "universe", "startIndex": 47, "endIndex": 55 }
+        ]
+      },
+      {
+        "id": "story_003_p4",
+        "text": "Mia wanted to count them all. That would take forever!",
+        "imageName": "story_stars_4",
+        "highlightWords": [
+          { "word": "Mia", "startIndex": 0, "endIndex": 3 },
+          { "word": "count", "startIndex": 14, "endIndex": 19 },
+          { "word": "forever", "startIndex": 46, "endIndex": 53 }
+        ]
+      },
+      {
+        "id": "story_003_p5",
+        "text": "She decided to draw the stars instead and made a beautiful picture.",
+        "imageName": "story_stars_5",
+        "highlightWords": [
+          { "word": "decided", "startIndex": 4, "endIndex": 11 },
+          { "word": "draw", "startIndex": 15, "endIndex": 19 },
+          { "word": "stars", "startIndex": 24, "endIndex": 29 },
+          { "word": "beautiful", "startIndex": 50, "endIndex": 59 },
+          { "word": "picture", "startIndex": 60, "endIndex": 67 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_004",
+    "title": "The Magic Pencil",
+    "difficulty": 3,
+    "ageGroup": "middle",
+    "estimatedMinutes": 5,
+    "coverImageName": "story_pencil_cover",
+    "pages": [
+      {
+        "id": "story_004_p1",
+        "text": "Ravi found a shiny pencil on the playground one afternoon.",
+        "imageName": "story_pencil_1",
+        "highlightWords": [
+          { "word": "Ravi", "startIndex": 0, "endIndex": 4 },
+          { "word": "found", "startIndex": 5, "endIndex": 10 },
+          { "word": "shiny", "startIndex": 13, "endIndex": 18 },
+          { "word": "pencil", "startIndex": 19, "endIndex": 25 },
+          { "word": "playground", "startIndex": 33, "endIndex": 43 },
+          { "word": "afternoon", "startIndex": 48, "endIndex": 57 }
+        ]
+      },
+      {
+        "id": "story_004_p2",
+        "text": "When he drew a sun, it became warm outside.",
+        "imageName": "story_pencil_2",
+        "highlightWords": [
+          { "word": "drew", "startIndex": 10, "endIndex": 14 },
+          { "word": "sun", "startIndex": 17, "endIndex": 20 },
+          { "word": "became", "startIndex": 25, "endIndex": 31 },
+          { "word": "warm", "startIndex": 32, "endIndex": 36 }
+        ]
+      },
+      {
+        "id": "story_004_p3",
+        "text": "He drew rain clouds and it began to rain.",
+        "imageName": "story_pencil_3",
+        "highlightWords": [
+          { "word": "drew", "startIndex": 3, "endIndex": 7 },
+          { "word": "rain", "startIndex": 8, "endIndex": 12 },
+          { "word": "clouds", "startIndex": 13, "endIndex": 19 },
+          { "word": "began", "startIndex": 27, "endIndex": 32 },
+          { "word": "rain", "startIndex": 36, "endIndex": 40 }
+        ]
+      },
+      {
+        "id": "story_004_p4",
+        "text": "Ravi realized the pencil was truly magical.",
+        "imageName": "story_pencil_4",
+        "highlightWords": [
+          { "word": "Ravi", "startIndex": 0, "endIndex": 4 },
+          { "word": "realized", "startIndex": 5, "endIndex": 13 },
+          { "word": "pencil", "startIndex": 18, "endIndex": 24 },
+          { "word": "truly", "startIndex": 29, "endIndex": 34 },
+          { "word": "magical", "startIndex": 35, "endIndex": 42 }
+        ]
+      },
+      {
+        "id": "story_004_p5",
+        "text": "He used it carefully to help his village.",
+        "imageName": "story_pencil_5",
+        "highlightWords": [
+          { "word": "used", "startIndex": 3, "endIndex": 7 },
+          { "word": "carefully", "startIndex": 11, "endIndex": 20 },
+          { "word": "help", "startIndex": 24, "endIndex": 28 },
+          { "word": "village", "startIndex": 33, "endIndex": 40 }
+        ]
+      },
+      {
+        "id": "story_004_p6",
+        "text": "The best magic was the kindness in his heart.",
+        "imageName": "story_pencil_6",
+        "highlightWords": [
+          { "word": "best", "startIndex": 4, "endIndex": 8 },
+          { "word": "magic", "startIndex": 9, "endIndex": 14 },
+          { "word": "kindness", "startIndex": 23, "endIndex": 31 },
+          { "word": "heart", "startIndex": 39, "endIndex": 44 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "story_005",
+    "title": "Anvi Learns to Draw",
+    "difficulty": 1,
+    "ageGroup": "early",
+    "estimatedMinutes": 2,
+    "coverImageName": "story_anvi_cover",
+    "pages": [
+      {
+        "id": "story_005_p1",
+        "text": "Anvi loved to draw pictures every day.",
+        "imageName": "story_anvi_1",
+        "highlightWords": [
+          { "word": "Anvi", "startIndex": 0, "endIndex": 4 },
+          { "word": "loved", "startIndex": 5, "endIndex": 10 },
+          { "word": "draw", "startIndex": 14, "endIndex": 18 },
+          { "word": "pictures", "startIndex": 19, "endIndex": 27 }
+        ]
+      },
+      {
+        "id": "story_005_p2",
+        "text": "First, she drew a big circle for the sun.",
+        "imageName": "story_anvi_2",
+        "highlightWords": [
+          { "word": "First", "startIndex": 0, "endIndex": 5 },
+          { "word": "drew", "startIndex": 10, "endIndex": 14 },
+          { "word": "big", "startIndex": 17, "endIndex": 20 },
+          { "word": "circle", "startIndex": 21, "endIndex": 27 },
+          { "word": "sun", "startIndex": 36, "endIndex": 39 }
+        ]
+      },
+      {
+        "id": "story_005_p3",
+        "text": "Then, she drew a tall tree with a green top.",
+        "imageName": "story_anvi_3",
+        "highlightWords": [
+          { "word": "Then", "startIndex": 0, "endIndex": 4 },
+          { "word": "drew", "startIndex": 10, "endIndex": 14 },
+          { "word": "tall", "startIndex": 17, "endIndex": 21 },
+          { "word": "tree", "startIndex": 22, "endIndex": 26 },
+          { "word": "green", "startIndex": 34, "endIndex": 39 }
+        ]
+      },
+      {
+        "id": "story_005_p4",
+        "text": "She added a happy dog and a little house.",
+        "imageName": "story_anvi_4",
+        "highlightWords": [
+          { "word": "added", "startIndex": 4, "endIndex": 9 },
+          { "word": "happy", "startIndex": 12, "endIndex": 17 },
+          { "word": "dog", "startIndex": 18, "endIndex": 21 },
+          { "word": "little", "startIndex": 28, "endIndex": 34 },
+          { "word": "house", "startIndex": 35, "endIndex": 40 }
+        ]
+      },
+      {
+        "id": "story_005_p5",
+        "text": "Anvi smiled at her beautiful drawing!",
+        "imageName": "story_anvi_5",
+        "highlightWords": [
+          { "word": "Anvi", "startIndex": 0, "endIndex": 4 },
+          { "word": "smiled", "startIndex": 5, "endIndex": 11 },
+          { "word": "beautiful", "startIndex": 19, "endIndex": 28 },
+          { "word": "drawing", "startIndex": 29, "endIndex": 36 }
+        ]
+      }
+    ]
+  }
+]

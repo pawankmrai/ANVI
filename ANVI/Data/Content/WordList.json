@@ -1,0 +1,222 @@
+[
+  {
+    "id": "word_cat",
+    "word": "cat",
+    "syllables": ["cat"],
+    "phonemes": ["kuh", "ay", "tuh"],
+    "imageName": "cat",
+    "difficulty": 1,
+    "ageGroup": "early",
+    "category": "animals",
+    "sentence": "The cat sat on the mat."
+  },
+  {
+    "id": "word_dog",
+    "word": "dog",
+    "syllables": ["dog"],
+    "phonemes": ["duh", "oh", "guh"],
+    "imageName": "dog",
+    "difficulty": 1,
+    "ageGroup": "early",
+    "category": "animals",
+    "sentence": "The dog likes to run."
+  },
+  {
+    "id": "word_sun",
+    "word": "sun",
+    "syllables": ["sun"],
+    "phonemes": ["suh", "uh", "nuh"],
+    "imageName": "sun",
+    "difficulty": 1,
+    "ageGroup": "early",
+    "category": "nature",
+    "sentence": "The sun is bright."
+  },
+  {
+    "id": "word_hat",
+    "word": "hat",
+    "syllables": ["hat"],
+    "phonemes": ["huh", "ay", "tuh"],
+    "imageName": "hat",
+    "difficulty": 1,
+    "ageGroup": "early",
+    "category": "clothes",
+    "sentence": "I wear a hat."
+  },
+  {
+    "id": "word_map",
+    "word": "map",
+    "syllables": ["map"],
+    "phonemes": ["muh", "ay", "puh"],
+    "imageName": "map",
+    "difficulty": 1,
+    "ageGroup": "early",
+    "category": "objects",
+    "sentence": "We use a map to find our way."
+  },
+  {
+    "id": "word_fish",
+    "word": "fish",
+    "syllables": ["fish"],
+    "phonemes": ["fuh", "ih", "suh", "huh"],
+    "imageName": "fish",
+    "difficulty": 1,
+    "ageGroup": "early",
+    "category": "animals",
+    "sentence": "The fish swims in the sea."
+  },
+  {
+    "id": "word_bird",
+    "word": "bird",
+    "syllables": ["bird"],
+    "phonemes": ["buh", "uh", "ruh", "duh"],
+    "imageName": "bird",
+    "difficulty": 1,
+    "ageGroup": "early",
+    "category": "animals",
+    "sentence": "A bird sings in the tree."
+  },
+  {
+    "id": "word_tree",
+    "word": "tree",
+    "syllables": ["tree"],
+    "phonemes": ["tuh", "ruh", "ee"],
+    "imageName": "tree",
+    "difficulty": 1,
+    "ageGroup": "early",
+    "category": "nature",
+    "sentence": "The tree is tall and green."
+  },
+  {
+    "id": "word_book",
+    "word": "book",
+    "syllables": ["book"],
+    "phonemes": ["buh", "oo", "kuh"],
+    "imageName": "book",
+    "difficulty": 1,
+    "ageGroup": "early",
+    "category": "objects",
+    "sentence": "I love to read a book."
+  },
+  {
+    "id": "word_rain",
+    "word": "rain",
+    "syllables": ["rain"],
+    "phonemes": ["ruh", "ay", "nuh"],
+    "imageName": "rain",
+    "difficulty": 2,
+    "ageGroup": "early",
+    "category": "nature",
+    "sentence": "The rain falls from the clouds."
+  },
+  {
+    "id": "word_apple",
+    "word": "apple",
+    "syllables": ["ap", "ple"],
+    "phonemes": ["ay", "puh", "uh", "luh"],
+    "imageName": "apple",
+    "difficulty": 2,
+    "ageGroup": "early",
+    "category": "food",
+    "sentence": "An apple a day keeps the doctor away."
+  },
+  {
+    "id": "word_table",
+    "word": "table",
+    "syllables": ["ta", "ble"],
+    "phonemes": ["tuh", "ay", "buh", "luh"],
+    "imageName": "table",
+    "difficulty": 2,
+    "ageGroup": "early",
+    "category": "furniture",
+    "sentence": "We eat at the table."
+  },
+  {
+    "id": "word_flower",
+    "word": "flower",
+    "syllables": ["flow", "er"],
+    "phonemes": ["fuh", "luh", "oh", "wuh", "uh", "ruh"],
+    "imageName": "flower",
+    "difficulty": 2,
+    "ageGroup": "middle",
+    "category": "nature",
+    "sentence": "The flower smells sweet."
+  },
+  {
+    "id": "word_butter",
+    "word": "butter",
+    "syllables": ["but", "ter"],
+    "phonemes": ["buh", "uh", "tuh", "uh", "ruh"],
+    "imageName": "butter",
+    "difficulty": 2,
+    "ageGroup": "middle",
+    "category": "food",
+    "sentence": "I like butter on my bread."
+  },
+  {
+    "id": "word_happy",
+    "word": "happy",
+    "syllables": ["hap", "py"],
+    "phonemes": ["huh", "ay", "puh", "ee"],
+    "imageName": "happy_face",
+    "difficulty": 2,
+    "ageGroup": "early",
+    "category": "feelings",
+    "sentence": "I feel happy today."
+  },
+  {
+    "id": "word_purple",
+    "word": "purple",
+    "syllables": ["pur", "ple"],
+    "phonemes": ["puh", "uh", "ruh", "puh", "luh"],
+    "imageName": "purple",
+    "difficulty": 2,
+    "ageGroup": "middle",
+    "category": "colors",
+    "sentence": "My favorite color is purple."
+  },
+  {
+    "id": "word_elephant",
+    "word": "elephant",
+    "syllables": ["el", "e", "phant"],
+    "phonemes": ["ee", "luh", "uh", "fuh", "uh", "nuh", "tuh"],
+    "imageName": "elephant",
+    "difficulty": 3,
+    "ageGroup": "middle",
+    "category": "animals",
+    "sentence": "The elephant has a long trunk."
+  },
+  {
+    "id": "word_beautiful",
+    "word": "beautiful",
+    "syllables": ["beau", "ti", "ful"],
+    "phonemes": ["buh", "yoo", "tuh", "ih", "fuh", "uh", "luh"],
+    "imageName": "butterfly",
+    "difficulty": 3,
+    "ageGroup": "late",
+    "category": "adjectives",
+    "sentence": "The butterfly is beautiful."
+  },
+  {
+    "id": "word_together",
+    "word": "together",
+    "syllables": ["to", "geth", "er"],
+    "phonemes": ["tuh", "uh", "guh", "ee", "thuh", "uh", "ruh"],
+    "imageName": "friends",
+    "difficulty": 3,
+    "ageGroup": "late",
+    "category": "concepts",
+    "sentence": "We learn better together."
+  },
+  {
+    "id": "word_adventure",
+    "word": "adventure",
+    "syllables": ["ad", "ven", "ture"],
+    "phonemes": ["ay", "duh", "vuh", "eh", "nuh", "chuh", "uh", "ruh"],
+    "imageName": "adventure",
+    "difficulty": 3,
+    "ageGroup": "late",
+    "category": "concepts",
+    "sentence": "Every day is a new adventure."
+  }
+]
